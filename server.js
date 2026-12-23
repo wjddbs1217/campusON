@@ -18,8 +18,8 @@ const app = createApp({
   adminPassword: ADMIN_PASSWORD,
 });
 
-// 127.0.0.1: 내 컴퓨터에서만 접속할 수 있습니다.
-const server = app.listen(port, '127.0.0.1', (error) => {
+// 0.0.0.0: Render 같은 배포 환경에서 외부 접속을 받으려면 필요합니다.
+const server = app.listen(port, '0.0.0.0', (error) => {
   if (error) return; // 아래 error 이벤트에서 처리
   console.log(`Campus ON 실행 중: http://localhost:${port}`);
   console.log(GEMINI_API_KEY ? `AI: Gemini (${model})` : 'AI: 기본 분석 (GEMINI_API_KEY 없음)');
